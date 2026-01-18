@@ -47,8 +47,19 @@ $ anvil
 
 ### Deploy
 
+**Local (Anvil):**
 ```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
+forge script script/DeployMIA.s.sol --rpc-url http://127.0.0.1:8545 --broadcast
+```
+
+**Testnet (e.g. Sepolia):**
+```shell
+forge script script/DeployMIA.s.sol \
+  --rpc-url $SEPOLIA_RPC_URL \
+  --private-key $PRIVATE_KEY \
+  --broadcast \
+  --verify \
+  --etherscan-api-key $ETHERSCAN_API_KEY
 ```
 
 ### Cast
